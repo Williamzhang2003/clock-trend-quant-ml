@@ -1,0 +1,9 @@
+model_name,config_id,inner_cv_plateau,cagr_pct,ann_vol_pct,excess_sharpe_tbill,raw_sharpe_rf0,excess_sortino_tbill,max_dd_pct,calmar,rebalances_per_yr,pct_long,pct_flat,pct_short,eq_exp_sharpe_pct,blend50_excess_sharpe,blend50_calmar,crisis_uw10_excess_ann_pct,m2_veto_rate_pct
+SPY Buy & Hold,SPY_BH,,10.28,18.64,0.5201,0.6184,0.7314,-55.19,0.1863,0.0,100.0,0.0,0.0,,,,0.0,
+Pure Human Rules,Pure_Human,,0.9,15.09,0.0141,0.1355,0.0192,-30.08,0.03,31.1,62.7,18.0,19.3,22.5,0.4924,0.2581,13.36,
+V1 Baseline (60-pt),V1_Baseline,0.261,7.57,16.98,0.407,0.515,0.562,-43.56,0.1738,6.7,94.1,2.5,3.3,27.0,0.4877,0.1933,-6.2,
+V2 Champion (80-pt: Vibe+Credit),V2_Champion,0.1782,9.36,12.63,0.6264,0.7716,0.8694,-32.48,0.2881,2.6,95.5,4.5,0.0,98.5,0.5833,0.2232,3.33,
+V2.5 Control (Single-Stage+HMM+VIX),V25_Control,0.1173,7.67,12.38,0.5115,0.6596,0.6965,-27.14,0.2828,2.9,95.2,4.8,0.0,83.5,0.5396,0.2233,-0.03,
+V3 Meta: HMM + Credit,V3_Meta_HMM_Credit,0.1191,8.5,12.75,0.5598,0.7036,0.7775,-25.94,0.3277,4.9,94.5,5.5,0.0,93.5,0.5574,0.2414,2.85,4.2
+V3 Meta: HMM + Credit + VIX/ATR,V3_Meta_HMM_Credit_VIX,0.1206,7.63,13.26,0.4827,0.6209,0.658,-36.86,0.207,4.3,95.5,4.5,0.0,67.5,0.522,0.1987,-1.95,3.1
+V3 Meta: Full (HMM + Credit + VIX + Rates/USD),V3_Meta_Full,0.1194,7.97,14.25,0.4805,0.6091,0.6691,-45.24,0.1761,3.5,98.0,2.0,0.0,63.0,0.5136,0.1923,-1.12,0.6

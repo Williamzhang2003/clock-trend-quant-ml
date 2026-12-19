@@ -1,0 +1,313 @@
+{
+  "oos_period": "2004-01-02 to 2026-12-16",
+  "position_counts_ai": {
+    "-1.0": 105,
+    "-0.5": 88,
+    "0.0": 144,
+    "0.5": 457,
+    "1.0": 4982
+  },
+  "metrics_2004_2026": {
+    "AI_WalkForward_Tree": {
+      "n_days": 5776,
+      "years": 22.92,
+      "total_return": 4.326994151674116,
+      "cagr": 0.07571086194912247,
+      "ann_vol": 0.16980866700957442,
+      "sharpe": 0.5149530977499757,
+      "sortino": 0.7135169887512938,
+      "max_dd": -0.4355540269301048,
+      "calmar": 0.17382656861825344,
+      "beta": 0.753245589095751,
+      "alpha_ann": 0.0005964114235797874,
+      "pct_long": 0.9414819944598338,
+      "pct_flat": 0.02510387811634349,
+      "pct_short": 0.033414127423822715,
+      "avg_net_exposure": 0.8761253462603878,
+      "avg_gross_exposure": 0.9277181440443213,
+      "daily_win_rate": 0.5467945302788138,
+      "daily_payoff_ratio": 0.9123198902028083,
+      "n_rebalances": 154,
+      "rebalances_per_year": 6.7,
+      "ann_turnover": 3.490304709141274,
+      "total_cost_sum": 0.024,
+      "stress_regime_ann_ret": -0.1665264708626786
+    },
+    "SPY_Buy_And_Hold": {
+      "n_days": 5776,
+      "years": 22.92,
+      "total_return": 8.427287242472508,
+      "cagr": 0.10283701180557148,
+      "ann_vol": 0.1864468274228777,
+      "sharpe": 0.6183917178794391,
+      "sortino": 0.8725462941096995,
+      "max_dd": -0.5518946344015568,
+      "calmar": 0.18633450190557133,
+      "beta": 1.0,
+      "alpha_ann": 0.0,
+      "pct_long": 0.9998268698060941,
+      "pct_flat": 0.00017313019390581717,
+      "pct_short": 0.0,
+      "avg_net_exposure": 0.9998268698060941,
+      "avg_gross_exposure": 0.9998268698060941,
+      "daily_win_rate": 0.54995670995671,
+      "daily_payoff_ratio": 0.9169814304771385,
+      "n_rebalances": 1,
+      "rebalances_per_year": 0.0,
+      "ann_turnover": 0.04362880886426593,
+      "total_cost_sum": 0.0,
+      "stress_regime_ann_ret": -0.10452600857920712
+    },
+    "Pure_Human_Rules": {
+      "n_days": 5776,
+      "years": 22.92,
+      "total_return": 0.2286388457844677,
+      "cagr": 0.009023946475582578,
+      "ann_vol": 0.1509212489435061,
+      "sharpe": 0.1355112906538311,
+      "sortino": 0.18526699567931607,
+      "max_dd": -0.3008291406645103,
+      "calmar": 0.02999691604227343,
+      "beta": -0.24510499380000358,
+      "alpha_ann": 0.04871144632612556,
+      "pct_long": 0.6274238227146814,
+      "pct_flat": 0.18005540166204986,
+      "pct_short": 0.1925207756232687,
+      "avg_net_exposure": 0.39170706371191133,
+      "avg_gross_exposure": 0.7080159279778393,
+      "daily_win_rate": 0.5318834459459459,
+      "daily_payoff_ratio": 0.905663520641915,
+      "n_rebalances": 712,
+      "rebalances_per_year": 31.1,
+      "ann_turnover": 22.207063711911356,
+      "total_cost_sum": 0.1527,
+      "stress_regime_ann_ret": 0.029031416228591782
+    }
+  },
+  "metrics_2019_2026": {
+    "AI_WalkForward_Tree": {
+      "n_days": 2001,
+      "years": 7.94,
+      "total_return": 1.4471701768205514,
+      "cagr": 0.11930182529381983,
+      "ann_vol": 0.1755982582445414,
+      "sharpe": 0.7304282803527813,
+      "sortino": 0.9927419536830921,
+      "max_dd": -0.3139450562601649,
+      "calmar": 0.38000861270118214,
+      "beta": 0.8828809218841358,
+      "alpha_ann": -0.014169417793832906,
+      "pct_long": 0.9965017491254373,
+      "pct_flat": 0.0034982508745627187,
+      "pct_short": 0.0,
+      "avg_net_exposure": 0.9580209895052474,
+      "avg_gross_exposure": 0.9580209895052474,
+      "daily_win_rate": 0.5501504513540622,
+      "daily_payoff_ratio": 0.9368810358678502,
+      "n_rebalances": 27,
+      "rebalances_per_year": 3.4,
+      "ann_turnover": 1.76311844077961,
+      "total_cost_sum": 0.0042,
+      "stress_regime_ann_ret": -0.39102992101903333
+    },
+    "SPY_Buy_And_Hold": {
+      "n_days": 2001,
+      "years": 7.94,
+      "total_return": 2.102083560305524,
+      "cagr": 0.15323384973513932,
+      "ann_vol": 0.19324391528741267,
+      "sharpe": 0.8348292078716415,
+      "sortino": 1.1797398294560115,
+      "max_dd": -0.3371726217076916,
+      "calmar": 0.4544670589179209,
+      "beta": 1.0,
+      "alpha_ann": 0.0,
+      "pct_long": 0.9995002498750625,
+      "pct_flat": 0.0004997501249375312,
+      "pct_short": 0.0,
+      "avg_net_exposure": 0.9995002498750625,
+      "avg_gross_exposure": 0.9995002498750625,
+      "daily_win_rate": 0.551,
+      "daily_payoff_ratio": 0.9541419519585019,
+      "n_rebalances": 1,
+      "rebalances_per_year": 0.1,
+      "ann_turnover": 0.12593703148425786,
+      "total_cost_sum": 0.0,
+      "stress_regime_ann_ret": -0.2349626200456807
+    }
+  },
+  "clock_regime_breakdown": [
+    {
+      "clock_regime": "12:00-1:00 Up Breakout",
+      "days": 7,
+      "pct_days": 0.1,
+      "ai_avg_pos": 1.0,
+      "ai_ann_ret_pct": 55.4,
+      "spy_ann_ret_pct": 55.4
+    },
+    {
+      "clock_regime": "1:00-2:30 Uptrend",
+      "days": 3350,
+      "pct_days": 58.0,
+      "ai_avg_pos": 0.926,
+      "ai_ann_ret_pct": 24.55,
+      "spy_ann_ret_pct": 29.6
+    },
+    {
+      "clock_regime": "2:30-3:30 Consolidation",
+      "days": 1303,
+      "pct_days": 22.6,
+      "ai_avg_pos": 0.902,
+      "ai_ann_ret_pct": -2.86,
+      "spy_ann_ret_pct": 1.94
+    },
+    {
+      "clock_regime": "3:30-5:00 Downtrend",
+      "days": 1078,
+      "pct_days": 18.7,
+      "ai_avg_pos": 0.701,
+      "ai_ann_ret_pct": -26.25,
+      "spy_ann_ret_pct": -30.97
+    },
+    {
+      "clock_regime": "5:00-6:00 Down Breakout",
+      "days": 38,
+      "pct_days": 0.7,
+      "ai_avg_pos": 0.553,
+      "ai_ann_ret_pct": -2.85,
+      "spy_ann_ret_pct": -54.96
+    }
+  ],
+  "top_15_features": {
+    "box_tightness_ratio": 0.09902,
+    "pos_in_252d_range": 0.09303,
+    "vol_regime_20_252": 0.08496,
+    "consol_ratio_126d_lag20": 0.08333,
+    "rel_volume_20_120": 0.07067,
+    "ma_ribbon_spread_norm": 0.06226,
+    "consol_ratio_63d": 0.04041,
+    "consol_ratio_126d_lag10": 0.03814,
+    "ma_ribbon_spread_lag10": 0.03361,
+    "vol_ratio_20_60": 0.03284,
+    "consol_comp_126d": 0.03163,
+    "gap_ma60_120": 0.03159,
+    "z_dist_deduct120_next5": 0.0294,
+    "z_dist_p_ma20": 0.02586,
+    "consol_ratio_126d": 0.02425
+  },
+  "sanity_tests": {
+    "feature_truncation": {
+      "passed": true,
+      "n_dates_checked": 25,
+      "max_abs_feature_diff": 0.0,
+      "sample_checks": [
+        {
+          "date": "1995-09-13",
+          "idx": 662,
+          "max_diff": 0.0
+        },
+        {
+          "date": "1997-05-28",
+          "idx": 1093,
+          "max_diff": 0.0
+        },
+        {
+          "date": "1997-12-31",
+          "idx": 1244,
+          "max_diff": 0.0
+        },
+        {
+          "date": "2000-02-28",
+          "idx": 1787,
+          "max_diff": 0.0
+        },
+        {
+          "date": "2000-07-12",
+          "idx": 1881,
+          "max_diff": 0.0
+        },
+        {
+          "date": "2000-07-26",
+          "idx": 1891,
+          "max_diff": 0.0
+        }
+      ]
+    },
+    "pipeline_truncation": {
+      "passed": true,
+      "n_checkpoints": 5,
+      "max_score_diff": 0.0,
+      "max_pos_diff": 0.0,
+      "checkpoints": [
+        {
+          "date": "2005-06-15",
+          "full_score": 1.324003,
+          "trunc_score": 1.324003,
+          "score_diff": 0.0,
+          "full_pos": 1.0,
+          "trunc_pos": 1.0,
+          "human_pos_diff": 0.0
+        },
+        {
+          "date": "2008-10-15",
+          "full_score": 0.942624,
+          "trunc_score": 0.942624,
+          "score_diff": 0.0,
+          "full_pos": 1.0,
+          "trunc_pos": 1.0,
+          "human_pos_diff": 0.0
+        },
+        {
+          "date": "2015-08-25",
+          "full_score": 0.450566,
+          "trunc_score": 0.450566,
+          "score_diff": 0.0,
+          "full_pos": 0.5,
+          "trunc_pos": 0.5,
+          "human_pos_diff": 0.0
+        },
+        {
+          "date": "2020-03-23",
+          "full_score": 0.323188,
+          "trunc_score": 0.323188,
+          "score_diff": 0.0,
+          "full_pos": 0.5,
+          "trunc_pos": 0.5,
+          "human_pos_diff": 0.0
+        },
+        {
+          "date": "2022-09-30",
+          "full_score": 0.210005,
+          "trunc_score": 0.210005,
+          "score_diff": 0.0,
+          "full_pos": 0.5,
+          "trunc_pos": 0.5,
+          "human_pos_diff": 0.0
+        }
+      ]
+    },
+    "label_permutation": {
+      "passed": true,
+      "real_oos_sharpe": 0.515,
+      "shuffled_sharpes": [
+        -0.4932,
+        0.0758,
+        0.1309,
+        -0.4617,
+        -0.0892
+      ],
+      "shuffled_cagrs": [
+        -0.0633,
+        0.0024,
+        0.0085,
+        -0.0741,
+        -0.0221
+      ],
+      "mean_shuffled_sharpe": -0.1675,
+      "equal_exposure_mc_mean_sharpe": 0.5505,
+      "equal_exposure_mc_mean_max_dd": -0.534,
+      "equal_exposure_sharpe_percentile": 30.5
+    }
+  },
+  "total_runtime_sec": 168.93
+}

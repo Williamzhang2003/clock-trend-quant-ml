@@ -1,0 +1,11 @@
+short_name,config_id,inner_cv_plateau,sharpe,cagr,max_dd,calmar,eq_exp_sharpe_pct,eq_exp_calmar_pct
+"V1 Baseline
+(60-pt)",V1_Baseline,0.261,0.515,0.0757,-0.4356,0.1738,30.5,72.0
+"A0: Vibe Pruned
++ Ensemble",A0_Vibe_Pruned_Ensemble,0.1864,0.5371,0.0612,-0.2766,0.2213,34.5,89.5
+"A1: +Credit
+Spreads",A1_Plus_Credit,0.1782,0.7716,0.0936,-0.3248,0.2881,100.0,97.5
+"A2: +Credit
++VIX/ATR",A2_Plus_Credit_VIX_ATR,0.1259,0.6236,0.073,-0.2698,0.2707,83.0,97.5
+"A3: +Credit+VIX
++Rates/USD",A3_Full_All_Drawers,0.1249,0.605,0.0733,-0.3253,0.2253,69.5,91.0

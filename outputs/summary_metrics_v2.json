@@ -1,0 +1,391 @@
+{
+  "oos_period": "2004-01-02 to 2026-12-16",
+  "selected_v2_module": "A1_Plus_Credit",
+  "position_counts_v2": {
+    "0.0": 260,
+    "0.5": 1378,
+    "1.0": 4138
+  },
+  "ablation_table": [
+    {
+      "short_name": "V1 Baseline\n(60-pt)",
+      "config_id": "V1_Baseline",
+      "inner_cv_plateau": 0.261,
+      "sharpe": 0.515,
+      "cagr": 0.0757,
+      "max_dd": -0.4356,
+      "calmar": 0.1738,
+      "eq_exp_sharpe_pct": 30.5,
+      "eq_exp_calmar_pct": 72.0
+    },
+    {
+      "short_name": "A0: Vibe Pruned\n+ Ensemble",
+      "config_id": "A0_Vibe_Pruned_Ensemble",
+      "inner_cv_plateau": 0.1864,
+      "sharpe": 0.5371,
+      "cagr": 0.0612,
+      "max_dd": -0.2766,
+      "calmar": 0.2213,
+      "eq_exp_sharpe_pct": 34.5,
+      "eq_exp_calmar_pct": 89.5
+    },
+    {
+      "short_name": "A1: +Credit\nSpreads",
+      "config_id": "A1_Plus_Credit",
+      "inner_cv_plateau": 0.1782,
+      "sharpe": 0.7716,
+      "cagr": 0.0936,
+      "max_dd": -0.3248,
+      "calmar": 0.2881,
+      "eq_exp_sharpe_pct": 100.0,
+      "eq_exp_calmar_pct": 97.5
+    },
+    {
+      "short_name": "A2: +Credit\n+VIX/ATR",
+      "config_id": "A2_Plus_Credit_VIX_ATR",
+      "inner_cv_plateau": 0.1259,
+      "sharpe": 0.6236,
+      "cagr": 0.073,
+      "max_dd": -0.2698,
+      "calmar": 0.2707,
+      "eq_exp_sharpe_pct": 83.0,
+      "eq_exp_calmar_pct": 97.5
+    },
+    {
+      "short_name": "A3: +Credit+VIX\n+Rates/USD",
+      "config_id": "A3_Full_All_Drawers",
+      "inner_cv_plateau": 0.1249,
+      "sharpe": 0.605,
+      "cagr": 0.0733,
+      "max_dd": -0.3253,
+      "calmar": 0.2253,
+      "eq_exp_sharpe_pct": 69.5,
+      "eq_exp_calmar_pct": 91.0
+    }
+  ],
+  "metrics_comparison_2004_2026": {
+    "V2_Phase1_Ensemble": {
+      "n_days": 5776,
+      "years": 22.92,
+      "total_return": 6.766485952177499,
+      "cagr": 0.09355199500509603,
+      "ann_vol": 0.12627008703873197,
+      "sharpe": 0.7716300152325057,
+      "sortino": 1.076446748354526,
+      "max_dd": -0.32476110093377475,
+      "calmar": 0.28806404072442515,
+      "beta": 0.5810728445703582,
+      "alpha_ann": 0.03043773237424817,
+      "pct_long": 0.9548130193905817,
+      "pct_flat": 0.04518698060941828,
+      "pct_short": 0.0,
+      "avg_net_exposure": 0.8356128808864266,
+      "avg_gross_exposure": 0.8356128808864266,
+      "daily_win_rate": 0.5517679057116954,
+      "daily_payoff_ratio": 0.9286658599052952,
+      "n_rebalances": 60,
+      "rebalances_per_year": 2.6,
+      "ann_turnover": 1.3306786703601108,
+      "total_cost_sum": 0.00915,
+      "stress_regime_ann_ret": -0.07125391319257672,
+      "crisis_alpha": {
+        "underwater10_strat_ann_ret": -0.0713,
+        "underwater10_spy_ann_ret": -0.1045,
+        "underwater10_excess_ann": 0.0333,
+        "downside_tail_beta": 0.3081,
+        "episodes": {
+          "2004_2009_NonBull_Era": {
+            "strategy_cum_ret": 0.2992,
+            "spy_cum_ret": 0.1293,
+            "crisis_outperformance": 0.1698
+          },
+          "2008_GFC_PeakToTrough": {
+            "strategy_cum_ret": -0.3181,
+            "spy_cum_ret": -0.5477,
+            "crisis_outperformance": 0.2296
+          },
+          "2020_COVID_Crash": {
+            "strategy_cum_ret": -0.0937,
+            "spy_cum_ret": -0.334,
+            "crisis_outperformance": 0.2403
+          },
+          "2022_RateHike_Bear": {
+            "strategy_cum_ret": -0.1359,
+            "spy_cum_ret": -0.2406,
+            "crisis_outperformance": 0.1047
+          }
+        }
+      },
+      "portfolio_50_50_blend": {
+        "cagr": 0.0996,
+        "sharpe": 0.7048,
+        "sortino": 0.9882,
+        "max_dd": -0.4463,
+        "calmar": 0.2232,
+        "sharpe_lift_vs_spy": 0.0864,
+        "calmar_lift_vs_spy": 0.0369,
+        "max_dd_reduction_vs_spy": 0.1056
+      },
+      "equal_exposure_mc": {
+        "mc_mean_sharpe": 0.5751,
+        "mc_mean_calmar": 0.1721,
+        "mc_mean_max_dd": -0.5034,
+        "sharpe_percentile": 100.0,
+        "calmar_percentile": 97.5
+      }
+    },
+    "V1_Baseline_60pt": {
+      "n_days": 5776,
+      "years": 22.92,
+      "total_return": 4.326994151674116,
+      "cagr": 0.07571086194912247,
+      "ann_vol": 0.16980866700957442,
+      "sharpe": 0.5149530977499757,
+      "sortino": 0.7135169887512938,
+      "max_dd": -0.4355540269301048,
+      "calmar": 0.17382656861825344,
+      "beta": 0.753245589095751,
+      "alpha_ann": 0.0005964114235797874,
+      "pct_long": 0.9414819944598338,
+      "pct_flat": 0.02510387811634349,
+      "pct_short": 0.033414127423822715,
+      "avg_net_exposure": 0.8761253462603878,
+      "avg_gross_exposure": 0.9277181440443213,
+      "daily_win_rate": 0.5467945302788138,
+      "daily_payoff_ratio": 0.9123198902028083,
+      "n_rebalances": 154,
+      "rebalances_per_year": 6.7,
+      "ann_turnover": 3.490304709141274,
+      "total_cost_sum": 0.024,
+      "stress_regime_ann_ret": -0.1665264708626786,
+      "crisis_alpha": {
+        "underwater10_strat_ann_ret": -0.1665,
+        "underwater10_spy_ann_ret": -0.1045,
+        "underwater10_excess_ann": -0.062,
+        "downside_tail_beta": 0.7546,
+        "episodes": {
+          "2004_2009_NonBull_Era": {
+            "strategy_cum_ret": 0.0841,
+            "spy_cum_ret": 0.1293,
+            "crisis_outperformance": -0.0452
+          },
+          "2008_GFC_PeakToTrough": {
+            "strategy_cum_ret": -0.2014,
+            "spy_cum_ret": -0.5477,
+            "crisis_outperformance": 0.3463
+          },
+          "2020_COVID_Crash": {
+            "strategy_cum_ret": -0.3107,
+            "spy_cum_ret": -0.334,
+            "crisis_outperformance": 0.0233
+          },
+          "2022_RateHike_Bear": {
+            "strategy_cum_ret": -0.2565,
+            "spy_cum_ret": -0.2406,
+            "crisis_outperformance": -0.0159
+          }
+        }
+      },
+      "portfolio_50_50_blend": {
+        "cagr": 0.0907,
+        "sharpe": 0.5954,
+        "sortino": 0.8299,
+        "max_dd": -0.4694,
+        "calmar": 0.1933,
+        "sharpe_lift_vs_spy": -0.023,
+        "calmar_lift_vs_spy": 0.0069,
+        "max_dd_reduction_vs_spy": 0.0825
+      },
+      "equal_exposure_mc": {
+        "mc_mean_sharpe": 0.5505,
+        "mc_mean_calmar": 0.1617,
+        "mc_mean_max_dd": -0.534,
+        "sharpe_percentile": 30.5,
+        "calmar_percentile": 72.0
+      }
+    },
+    "Pure_Human_Rules": {
+      "n_days": 5776,
+      "years": 22.92,
+      "total_return": 0.2286388457844677,
+      "cagr": 0.009023946475582578,
+      "ann_vol": 0.1509212489435061,
+      "sharpe": 0.1355112906538311,
+      "sortino": 0.18526699567931607,
+      "max_dd": -0.3008291406645103,
+      "calmar": 0.02999691604227343,
+      "beta": -0.24510499380000358,
+      "alpha_ann": 0.04871144632612556,
+      "pct_long": 0.6274238227146814,
+      "pct_flat": 0.18005540166204986,
+      "pct_short": 0.1925207756232687,
+      "avg_net_exposure": 0.39170706371191133,
+      "avg_gross_exposure": 0.7080159279778393,
+      "daily_win_rate": 0.5318834459459459,
+      "daily_payoff_ratio": 0.905663520641915,
+      "n_rebalances": 712,
+      "rebalances_per_year": 31.1,
+      "ann_turnover": 22.207063711911356,
+      "total_cost_sum": 0.1527,
+      "stress_regime_ann_ret": 0.029031416228591782,
+      "crisis_alpha": {
+        "underwater10_strat_ann_ret": 0.029,
+        "underwater10_spy_ann_ret": -0.1045,
+        "underwater10_excess_ann": 0.1336,
+        "downside_tail_beta": -0.8268,
+        "episodes": {
+          "2004_2009_NonBull_Era": {
+            "strategy_cum_ret": 0.0491,
+            "spy_cum_ret": 0.1293,
+            "crisis_outperformance": -0.0802
+          },
+          "2008_GFC_PeakToTrough": {
+            "strategy_cum_ret": 0.1075,
+            "spy_cum_ret": -0.5477,
+            "crisis_outperformance": 0.6551
+          },
+          "2020_COVID_Crash": {
+            "strategy_cum_ret": 0.0084,
+            "spy_cum_ret": -0.334,
+            "crisis_outperformance": 0.3424
+          },
+          "2022_RateHike_Bear": {
+            "strategy_cum_ret": -0.0008,
+            "spy_cum_ret": -0.2406,
+            "crisis_outperformance": 0.2398
+          }
+        }
+      },
+      "portfolio_50_50_blend": {
+        "cagr": 0.0648,
+        "sharpe": 0.6746,
+        "sortino": 0.9206,
+        "max_dd": -0.2511,
+        "calmar": 0.2581,
+        "sharpe_lift_vs_spy": 0.0562,
+        "calmar_lift_vs_spy": 0.0717,
+        "max_dd_reduction_vs_spy": 0.3008
+      },
+      "equal_exposure_mc": {
+        "mc_mean_sharpe": 0.261,
+        "mc_mean_calmar": 0.0728,
+        "mc_mean_max_dd": -0.4558,
+        "sharpe_percentile": 23.0,
+        "calmar_percentile": 31.0
+      }
+    },
+    "SPY_Buy_And_Hold": {
+      "n_days": 5776,
+      "years": 22.92,
+      "total_return": 8.427287242472508,
+      "cagr": 0.10283701180557148,
+      "ann_vol": 0.1864468274228777,
+      "sharpe": 0.6183917178794391,
+      "sortino": 0.8725462941096995,
+      "max_dd": -0.5518946344015568,
+      "calmar": 0.18633450190557133,
+      "beta": 1.0,
+      "alpha_ann": 0.0,
+      "pct_long": 0.9998268698060941,
+      "pct_flat": 0.00017313019390581717,
+      "pct_short": 0.0,
+      "avg_net_exposure": 0.9998268698060941,
+      "avg_gross_exposure": 0.9998268698060941,
+      "daily_win_rate": 0.54995670995671,
+      "daily_payoff_ratio": 0.9169814304771385,
+      "n_rebalances": 1,
+      "rebalances_per_year": 0.0,
+      "ann_turnover": 0.04362880886426593,
+      "total_cost_sum": 0.0,
+      "stress_regime_ann_ret": -0.10452600857920712
+    }
+  },
+  "top_18_v2_features": {
+    "credit_spread_z252": 0.16841,
+    "credit_equity_divergence_60d": 0.10038,
+    "box_tightness_ratio": 0.07106,
+    "vol_regime_20_252": 0.0669,
+    "credit_baa_aaa_z252": 0.06183,
+    "mouth_fan_60_120": 0.05502,
+    "pos_in_252d_range": 0.04672,
+    "rel_volume_20_120": 0.0347,
+    "credit_widening_shock_20d": 0.03278,
+    "vol_ratio_20_60": 0.0246,
+    "ang_ma120_20": 0.0227,
+    "credit_baa_aaa_shock20": 0.02141,
+    "credit_equity_divergence_20d": 0.02117,
+    "consol_ratio_63d": 0.02038,
+    "ret_5d_norm": 0.01941,
+    "credit_widening_shock_5d": 0.01848,
+    "gap_ma60_120": 0.0183,
+    "ma_ribbon_spread_lag10": 0.01554
+  },
+  "sanity_audits_v2": {
+    "feature_truncation": {
+      "passed": true,
+      "n_dates_checked": 25,
+      "max_abs_feature_diff": 0.0
+    },
+    "pipeline_truncation": {
+      "passed": true,
+      "n_checkpoints": 5,
+      "max_score_diff": 0.0,
+      "max_pos_diff": 0.0,
+      "checkpoints": [
+        {
+          "date": "2005-06-15",
+          "full_score": 1.830289,
+          "trunc_score": 1.830289,
+          "score_diff": 0.0,
+          "full_pos": 1.0,
+          "trunc_pos": 1.0
+        },
+        {
+          "date": "2008-10-15",
+          "full_score": 0.233687,
+          "trunc_score": 0.233687,
+          "score_diff": 0.0,
+          "full_pos": 0.5,
+          "trunc_pos": 0.5
+        },
+        {
+          "date": "2015-08-25",
+          "full_score": 0.765458,
+          "trunc_score": 0.765458,
+          "score_diff": 0.0,
+          "full_pos": 1.0,
+          "trunc_pos": 1.0
+        },
+        {
+          "date": "2020-03-23",
+          "full_score": 0.148038,
+          "trunc_score": 0.148038,
+          "score_diff": 0.0,
+          "full_pos": 0.0,
+          "trunc_pos": 0.0
+        },
+        {
+          "date": "2022-09-30",
+          "full_score": 0.402684,
+          "trunc_score": 0.402684,
+          "score_diff": 0.0,
+          "full_pos": 0.0,
+          "trunc_pos": 0.0
+        }
+      ]
+    },
+    "label_permutation": {
+      "passed": true,
+      "real_oos_sharpe": 0.7716,
+      "shuffled_sharpes": [
+        -0.3336,
+        0.0898,
+        -0.0384,
+        -0.4384,
+        0.1191
+      ],
+      "mean_shuffled_sharpe": -0.1203
+    }
+  },
+  "runtime_sec": 176.21
+}
