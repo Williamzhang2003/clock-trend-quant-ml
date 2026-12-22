@@ -9,8 +9,6 @@ Asian timezone zero-look-ahead alignment:
 """
 import json
 import sys
-import time
-import urllib.parse
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +19,7 @@ SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
 from fetch_macro_data import http_get_text
+from yahoo_client import fetch_yahoo_ohlcv_df
 
 DATA_DIR = ROOT / "data"
 SPY_MACRO_CSV = DATA_DIR / "spy_macro_daily.csv"
@@ -60,60 +59,17 @@ def fetch_eastmoney_index(secid: str) -> pd.DataFrame:
 
 
 def fetch_yahoo_ohlcv(symbol: str, local_tz: str) -> pd.DataFrame:
-    """Fallback: Fetch daily OHLCV from Yahoo Finance v8 chart API using local market timezone."""
-    period1 = 662688000  # 1991-01-01 UTC
-    period2 = int(time.time()) + 86400
-    enc = urllib.parse.quote(symbol)
-    urls = [
-        f"https://query1.finance.yahoo.com/v8/finance/chart/{enc}?period1={period1}&period2={period2}&interval=1d&includeAdjustedClose=true",
-        f"https://query2.finance.yahoo.com/v8/finance/chart/{enc}?period1={period1}&period2={period2}&interval=1d&includeAdjustedClose=true",
-    ]
-    last_err = None
-    for url in urls:
-        try:
-            text = http_get_text(url, timeout_sec=25)
-            payload = json.loads(text)
-            res = payload["chart"]["result"][0]
-            ts = res["timestamp"]
-            q = res["indicators"]["quote"][0]
-            adj = (
-                res["indicators"]["adjclose"][0]["adjclose"]
-                if "adjclose" in res["indicators"]
-                else q["close"]
-            )
-            dates = (
-                pd.to_datetime(ts, unit="s", utc=True)
-                .tz_convert(local_tz)
-                .strftime("%Y-%m-%d")
-            )
-            df = pd.DataFrame(
-                {
-                    "Date": dates,
-                    "raw_open": pd.to_numeric(q["open"], errors="coerce"),
-                    "raw_high": pd.to_numeric(q["high"], errors="coerce"),
-                    "raw_low": pd.to_numeric(q["low"], errors="coerce"),
-                    "raw_close": pd.to_numeric(q["close"], errors="coerce"),
-                    "adj_close": pd.to_numeric(adj, errors="coerce"),
-                    "Volume": pd.to_numeric(q["volume"], errors="coerce").fillna(0.0),
-                }
-            )
-            df = df.dropna(subset=["raw_close"]).drop_duplicates(subset=["Date"], keep="last")
-            df = df[df["raw_close"] > 0].copy()
-            df["adj_close"] = df["adj_close"].fillna(df["raw_close"])
-            adj_factor = np.where(df["raw_close"] > 0, df["adj_close"] / df["raw_close"], 1.0)
-            df["Open"] = df["raw_open"].fillna(df["raw_close"]) * adj_factor
-            df["High"] = np.maximum(df["raw_high"].fillna(df["raw_close"]) * adj_factor, df["adj_close"])
-            df["Low"] = df["raw_low"].fillna(df["raw_close"]) * adj_factor
-            df["Low"] = np.where((df["Low"] <= 0) | (df["Low"] > df["adj_close"]), df["adj_close"], df["Low"])
-            df["Close"] = df["adj_close"]
-            df["Date_dt"] = pd.to_datetime(df["Date"])
-            df = df.sort_values("Date_dt").reset_index(drop=True)
-            if len(df) > 2000:
-                return df[["Date", "Date_dt", "Open", "High", "Low", "Close", "Volume", "raw_close"]]
-        except Exception as exc:
-            last_err = exc
-            time.sleep(1.0)
-    raise RuntimeError(f"Failed to fetch {symbol}: {last_err}")
+    """Fallback: Fetch daily OHLCV via shared Yahoo client (cached, throttled, yfinance fallback)."""
+    df = fetch_yahoo_ohlcv_df(
+        symbol=symbol,
+        start_date="1991-01-01",
+        local_tz=local_tz,
+        min_rows=2000,
+    )
+    df = df.copy()
+    df["Date_dt"] = pd.to_datetime(df["Date"])
+    df = df.sort_values("Date_dt").reset_index(drop=True)
+    return df[["Date", "Date_dt", "Open", "High", "Low", "Close", "Volume", "raw_close"]]
 
 
 def merge_us_macro_asof_strict(asia_df: pd.DataFrame, us_macro_df: pd.DataFrame) -> pd.DataFrame:

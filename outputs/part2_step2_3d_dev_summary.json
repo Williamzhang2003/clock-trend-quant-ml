@@ -1,0 +1,182 @@
+{
+  "end_date": "2018-12-31",
+  "vault_locked": true,
+  "elapsed_sec": 3715.8,
+  "benchmarks": {
+    "Static_VolParity_1.5x": {
+      "exsh3": 0.6467,
+      "dd": -29.74,
+      "calmar": 0.2419
+    },
+    "Benchmark_60_40": {
+      "exsh3": 0.5659,
+      "dd": -32.09,
+      "calmar": 0.2073
+    }
+  },
+  "lw_stats": {
+    "w252_mean": 0.475,
+    "w252_std": 0.171,
+    "w252_min": 0.192,
+    "w252_max": 0.862,
+    "w252_q25": 0.322,
+    "w252_q75": 0.62,
+    "w252_ann_abs_chg": 0.384,
+    "w504_mean": 0.315,
+    "w504_std": 0.117
+  },
+  "q4_base_selected": "Q4a_3D_FixRho050_Sign",
+  "plateau_pass_cnt_of_3": 2,
+  "q0_dual_comp": 0.7145,
+  "best_3d_variant": "Q2a_3D_FixRho_075",
+  "best_3d_dual_comp": 0.7324,
+  "consistent_candidates": [
+    [
+      "Q2a_3D_FixRho_075",
+      0.7324,
+      0.7268,
+      0.7379
+    ],
+    [
+      "Q2b_3D_FixRho_050",
+      0.7201,
+      0.7142,
+      0.726
+    ],
+    [
+      "Q3_3D_DynLW",
+      0.7151,
+      0.709,
+      0.7212
+    ]
+  ],
+  "final_winner": "Q2a_3D_FixRho_075",
+  "verdict_mode": "PROMOTED_3D",
+  "class_risk_shares": {
+    "Q0_2D_P4a_Baseline": {
+      "Equity": 20.7,
+      "Bond": 6.2,
+      "FX": 8.2,
+      "Commodity": 64.8
+    },
+    "Q4a_3D_FixRho050_Sign": {
+      "Equity": 20.8,
+      "Bond": 7.4,
+      "FX": 10.8,
+      "Commodity": 60.8
+    },
+    "Q6_3D_SoftComCap": {
+      "Equity": 21.0,
+      "Bond": 7.4,
+      "FX": 10.9,
+      "Commodity": 60.9
+    },
+    "Q5_3D_CausalSNR": {
+      "Equity": 20.6,
+      "Bond": 6.2,
+      "FX": 9.9,
+      "Commodity": 63.2
+    },
+    "Q2a_3D_FixRho_075": {
+      "Equity": 20.6,
+      "Bond": 7.5,
+      "FX": 10.0,
+      "Commodity": 61.9
+    }
+  },
+  "ols_alpha_beta": {
+    "Q0_vs_6040": {
+      "alpha_ann_pct": 5.01,
+      "t_stat": 3.07,
+      "beta": 0.008,
+      "r2": 0.0
+    },
+    "Q0_vs_StaticRP": {
+      "alpha_ann_pct": 4.57,
+      "t_stat": 2.82,
+      "beta": 0.079,
+      "r2": 0.014
+    },
+    "Q2a_3D_FixRho_075_vs_6040": {
+      "alpha_ann_pct": 4.59,
+      "t_stat": 3.08,
+      "beta": 0.023,
+      "r2": 0.002
+    },
+    "Q2a_3D_FixRho_075_vs_StaticRP": {
+      "alpha_ann_pct": 4.3,
+      "t_stat": 2.89,
+      "beta": 0.07,
+      "r2": 0.013
+    }
+  },
+  "audits": {
+    "admm_vs_clarabel": {
+      "passed": true,
+      "max_diff_overall": 1.479742461896194e-08,
+      "per_problem_max_diff": {
+        "Q2b_unsigned": 5.22270343639164e-09,
+        "Q4a_sign": 1.0585153531472713e-08,
+        "Q6_softcom": 1.479742461896194e-08
+      },
+      "dates": [
+        "2004-06-15",
+        "2008-10-15",
+        "2011-08-09",
+        "2015-08-24",
+        "2018-12-24"
+      ]
+    },
+    "rho100_equivalence": {
+      "q0_exsh3": 0.8005,
+      "q1_exsh3": 0.7884,
+      "diff_exsh3": -0.0121,
+      "q0_gross_lev": 1.007,
+      "q1_gross_lev": 1.035,
+      "diff_gross_lev": 0.028,
+      "q0_dd": -10.39,
+      "q1_dd": -10.51,
+      "passed": true
+    },
+    "physical_truncation": {
+      "passed": true,
+      "max_diff_overall": 0.0,
+      "per_variant_max_diff": {
+        "Q4a_3D_FixRho050_Sign": 0.0,
+        "Q4b_3D_DynLW_Sign": 0.0,
+        "Q5_3D_CausalSNR": 0.0,
+        "Q6_3D_SoftComCap": 0.0
+      },
+      "checkpoints": [
+        {
+          "date": "2008-10-15",
+          "diffs": {
+            "Q4a_3D_FixRho050_Sign": 0.0,
+            "Q4b_3D_DynLW_Sign": 0.0,
+            "Q5_3D_CausalSNR": 0.0,
+            "Q6_3D_SoftComCap": 0.0
+          }
+        },
+        {
+          "date": "2011-08-09",
+          "diffs": {
+            "Q4a_3D_FixRho050_Sign": 0.0,
+            "Q4b_3D_DynLW_Sign": 0.0,
+            "Q5_3D_CausalSNR": 0.0,
+            "Q6_3D_SoftComCap": 0.0
+          }
+        },
+        {
+          "date": "2018-12-24",
+          "diffs": {
+            "Q4a_3D_FixRho050_Sign": 0.0,
+            "Q4b_3D_DynLW_Sign": 0.0,
+            "Q5_3D_CausalSNR": 0.0,
+            "Q6_3D_SoftComCap": 0.0
+          }
+        }
+      ]
+    },
+    "vault_locked": true
+  }
+}

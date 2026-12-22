@@ -1,0 +1,11 @@
+asset,asset_class,a5_port_net_pnl_pct,winner_port_net_pnl_pct,delta_net_pnl_pct,a5_risk_share_pct,winner_risk_share_pct
+SPY,Equity,0.361,0.247,-0.114,9.7,9.1
+HSI,Equity,0.573,0.533,-0.04,7.5,8.0
+UST10Y,Bond,0.009,0.37,0.361,6.1,9.7
+USDJPY,FX,0.263,0.473,0.21,6.0,7.9
+GC1,Commodity,0.279,0.009,-0.27,12.5,9.4
+CO1,Commodity,1.402,1.189,-0.213,14.3,13.8
+HG1,Commodity,0.864,0.708,-0.156,14.3,13.2
+S1,Commodity,-0.072,-0.099,-0.027,10.4,9.8
+LC1,Commodity,0.063,0.163,0.1,7.5,8.0
+SB1,Commodity,0.784,0.665,-0.119,11.6,11.1

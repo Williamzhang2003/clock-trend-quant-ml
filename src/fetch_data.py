@@ -3,12 +3,17 @@ Fetch SPY daily historical data from free public sources (Stooq adjusted daily C
 with Yahoo Finance fallbacks) and save clean adjusted OHLCV data.
 """
 import io
-import json
-import time
+import sys
 import urllib.request
 from pathlib import Path
 
 import pandas as pd
+
+SRC_DIR = Path(__file__).resolve().parent
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from yahoo_client import fetch_yahoo_ohlcv_df
 
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -40,43 +45,13 @@ def fetch_stooq(symbol: str = "spy.us") -> pd.DataFrame:
 
 
 def fetch_yahoo_v8(symbol: str = "SPY") -> pd.DataFrame:
-    """Fallback: Fetch daily OHLCV + Adj Close from Yahoo Finance v8 chart API."""
-    period1 = 725846400  # 1993-01-01 UTC
-    period2 = int(time.time()) + 86400
-    url = (
-        f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
-        f"?period1={period1}&period2={period2}&interval=1d&includeAdjustedClose=true"
+    """Fallback: Fetch daily OHLCV + Adj Close via shared Yahoo client (cached, throttled, yfinance fallback)."""
+    return fetch_yahoo_ohlcv_df(
+        symbol=symbol,
+        start_date="1993-01-01",
+        local_tz="America/New_York",
+        min_rows=1000,
     )
-    headers = {"User-Agent": "Mozilla/5.0"}
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
-    result = payload["chart"]["result"][0]
-    timestamps = result["timestamp"]
-    quote = result["indicators"]["quote"][0]
-    adjclose = result["indicators"]["adjclose"][0]["adjclose"]
-    dates = (
-        pd.to_datetime(timestamps, unit="s", utc=True)
-        .tz_convert("America/New_York")
-        .strftime("%Y-%m-%d")
-    )
-    df = pd.DataFrame(
-        {
-            "Date": dates,
-            "raw_open": quote["open"],
-            "raw_high": quote["high"],
-            "raw_low": quote["low"],
-            "raw_close": quote["close"],
-            "adj_close": adjclose,
-            "Volume": quote["volume"],
-        }
-    ).dropna(subset=["raw_close", "adj_close"])
-    adj_factor = df["adj_close"] / df["raw_close"]
-    df["Open"] = df["raw_open"] * adj_factor
-    df["High"] = df["raw_high"] * adj_factor
-    df["Low"] = df["raw_low"] * adj_factor
-    df["Close"] = df["adj_close"]
-    return df[["Date", "Open", "High", "Low", "Close", "Volume", "raw_close"]]
 
 
 def clean_df(df: pd.DataFrame) -> pd.DataFrame:

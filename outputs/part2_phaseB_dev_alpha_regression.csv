@@ -1,0 +1,15 @@
+variant,benchmark,alpha_ann_pct,t_stat,beta,r2
+A5_Core_MultiStyle,Benchmark_60_40,4.55,2.64,-0.005,0.0
+A5_Core_MultiStyle,Static_VolParity_1.5x,3.93,2.3,0.098,0.019
+B5_Trend_Plus_CSMom,Benchmark_60_40,4.52,2.6,-0.006,0.0
+B5_Trend_Plus_CSMom,Static_VolParity_1.5x,3.93,2.28,0.091,0.017
+B6_Trend_Plus_Carry,Benchmark_60_40,4.96,2.86,-0.01,0.0
+B6_Trend_Plus_Carry,Static_VolParity_1.5x,4.24,2.47,0.11,0.024
+B7_Trend_Plus_CSVal,Benchmark_60_40,4.44,2.87,-0.006,0.0
+B7_Trend_Plus_CSVal,Static_VolParity_1.5x,3.92,2.55,0.081,0.016
+B8_Trend_Plus_STRev,Benchmark_60_40,4.14,2.68,-0.004,0.0
+B8_Trend_Plus_STRev,Static_VolParity_1.5x,3.58,2.34,0.087,0.019
+B9_MultiAlpha_All,Benchmark_60_40,4.51,3.02,-0.011,0.0
+B9_MultiAlpha_All,Static_VolParity_1.5x,3.92,2.65,0.085,0.019
+B10_MultiAlpha_Pruned,Benchmark_60_40,4.33,3.22,-0.013,0.001
+B10_MultiAlpha_Pruned,Static_VolParity_1.5x,3.77,2.83,0.08,0.021

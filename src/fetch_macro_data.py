@@ -5,14 +5,19 @@ Uses `curl_cffi` (browser TLS) / macOS `/usr/bin/curl` to avoid Anaconda OpenSSL
 and includes official CBOE CDN + FRED CDN + Yahoo Finance v8 endpoints.
 """
 import io
-import json
 import subprocess
+import sys
 import time
-import urllib.parse
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+SRC_DIR = Path(__file__).resolve().parent
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from yahoo_client import fetch_yahoo_close_series
 
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -94,41 +99,14 @@ def fetch_cboe_vix() -> pd.Series:
 
 
 def fetch_yahoo_series(symbol: str, col_name: str, use_adj: bool = False) -> pd.Series:
-    period1 = 662688000  # 1991-01-01 UTC
-    period2 = int(time.time()) + 86400
-    enc = urllib.parse.quote(symbol)
-    urls = [
-        f"https://query1.finance.yahoo.com/v8/finance/chart/{enc}?period1={period1}&period2={period2}&interval=1d&includeAdjustedClose=true",
-        f"https://query2.finance.yahoo.com/v8/finance/chart/{enc}?period1={period1}&period2={period2}&interval=1d&includeAdjustedClose=true",
-    ]
-    last_err = None
-    for url in urls:
-        try:
-            text = http_get_text(url, timeout_sec=18)
-            payload = json.loads(text)
-            res = payload["chart"]["result"][0]
-            ts = res["timestamp"]
-            if use_adj and "adjclose" in res["indicators"]:
-                vals = res["indicators"]["adjclose"][0]["adjclose"]
-            else:
-                vals = res["indicators"]["quote"][0]["close"]
-            dates = (
-                pd.to_datetime(ts, unit="s", utc=True)
-                .tz_convert("America/New_York")
-                .strftime("%Y-%m-%d")
-            )
-            s = (
-                pd.DataFrame({"Date": dates, col_name: pd.to_numeric(vals, errors="coerce")})
-                .dropna()
-                .drop_duplicates(subset=["Date"], keep="last")
-                .set_index("Date")[col_name]
-            )
-            if len(s) > 500:
-                return s
-        except Exception as exc:
-            last_err = exc
-            time.sleep(0.8)
-    raise RuntimeError(f"Yahoo fetch failed for {symbol}: {last_err}")
+    return fetch_yahoo_close_series(
+        symbol=symbol,
+        col_name=col_name,
+        use_adj=use_adj,
+        start_date="1991-01-01",
+        local_tz="America/New_York",
+        min_rows=500,
+    )
 
 
 def align_causal_to_calendar(
